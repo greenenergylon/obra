@@ -4,71 +4,112 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#13350F">
 <title>Green Energy · Acompanhe sua obra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--g:#16a34a;--g2:#22c55e;--sun:#facc15;--ink:#0f172a;--mut:#64748b;--bg:#f0fdf4}
+:root{--fl:#245C1E;--nt:#13350F;--sol:#F3C20E;--fc:#EEF4E6;--br:#8CCB5E;--ink:#13350F;--mut:#5b6b57}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,#ecfdf5,#fff 60%);color:var(--ink);min-height:100vh;display:flex;justify-content:center}
-.wrap{width:100%;max-width:480px;padding:28px 20px 40px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--g);letter-spacing:.3px;font-size:18px}
-.brand .dot{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fde047,#f59e0b);box-shadow:0 0 18px #fde04799}
-h1{font-size:24px;margin:26px 0 4px}
-.sub{color:var(--mut);margin:0 0 22px;font-size:15px}
-.card{background:#fff;border-radius:20px;padding:22px;box-shadow:0 10px 30px #16a34a1a}
-.track{position:relative;height:26px;border-radius:99px;background:#e2e8f0;overflow:visible;margin:34px 0 12px}
-.fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--g),var(--g2));transition:width 2.2s cubic-bezier(.2,.8,.2,1)}
-.panel{position:absolute;top:50%;left:0;width:46px;height:46px;transform:translate(-50%,-50%);transition:left 2.2s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 4px 6px #0003)}
-.pct{font-size:44px;font-weight:800;color:var(--g);margin:6px 0 0}
-.stage{font-size:18px;font-weight:700;margin:4px 0}
-.msg{color:#334155;line-height:1.5;margin:10px 0 0}
-.steps{list-style:none;padding:0;margin:22px 0 0}
-.steps li{display:flex;align-items:center;gap:10px;padding:7px 0;color:var(--mut);font-size:14.5px}
-.steps li b{width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;background:#e2e8f0;color:#64748b;flex:none}
-.steps li.ok{color:var(--ink)} .steps li.ok b{background:var(--g);color:#fff}
-.steps li.now{color:var(--ink);font-weight:700} .steps li.now b{background:var(--sun);color:#713f12;animation:p 1.4s infinite}
-@keyframes p{50%{box-shadow:0 0 0 6px #facc1544}}
-.upd{color:var(--mut);font-size:12.5px;margin-top:16px;text-align:center}
-.err{text-align:center;color:var(--mut);padding:30px 0}
-.wa{display:block;text-align:center;margin-top:18px;background:var(--g);color:#fff;text-decoration:none;padding:13px;border-radius:14px;font-weight:700}
+html,body{margin:0}
+body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fc);color:var(--ink)}
+.hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 85% -10%,#2f7a26 0%,var(--fl) 38%,var(--nt) 100%);color:#fff;padding:22px 20px 92px}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,#F3C20E55 0%,#F3C20E00 70%)}
+.wrap{max-width:520px;margin:0 auto;position:relative;z-index:1}
+.logo{display:inline-block;background:#fff;border-radius:16px;padding:10px 16px;box-shadow:0 8px 20px #0003}
+.logo img{display:block;height:38px;width:auto}
+.tag{margin:26px 0 6px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--br)}
+h1{margin:0;font-size:28px;font-weight:800;line-height:1.15}
+h1 em{font-style:normal;color:var(--sol)}
+.lead{margin:8px 0 0;color:#dbe8d3;font-size:15px}
+.main{max-width:520px;margin:-70px auto 0;padding:0 16px 40px;position:relative;z-index:2}
+.card{background:#fff;border-radius:24px;padding:22px 20px;box-shadow:0 14px 34px #13350f1f}
+.prog-top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.pct{font-size:52px;font-weight:800;color:var(--fl);line-height:1}
+.now-lbl{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.now-st{font-size:18px;font-weight:800;margin-top:2px;text-align:right}
+.track{position:relative;height:18px;border-radius:99px;background:#e3ecdc;margin:34px 6px 8px}
+.track:before{content:"";position:absolute;inset:7px 8px;border-top:4px dashed #8CCB5E66}
+.fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;background:linear-gradient(90deg,var(--fl),#3d8f2f 60%,var(--br));transition:width 2.4s cubic-bezier(.2,.8,.2,1)}
+.panel{position:absolute;top:50%;left:0;width:52px;height:52px;transform:translate(-50%,-62%);transition:left 2.4s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 5px 6px #0003)}
+.panel .sun{transform-origin:50px 12px;animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hint{margin:16px 0 0;color:var(--mut);font-size:14.5px;line-height:1.5}
+.sec{margin:24px 4px 10px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.steps{list-style:none;margin:0;padding:0}
+.step{background:#fff;border-radius:18px;margin-bottom:10px;box-shadow:0 4px 14px #13350f12;overflow:hidden;border:2px solid transparent}
+.step.now{border-color:var(--sol)}
+.step button{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;box-sizing:border-box}
+.num{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;background:#e3ecdc;color:#7c8b77}
+.step.ok .num{background:var(--fl);color:#fff}
+.step.now .num{background:var(--sol);color:var(--nt);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px #F3C20E33}}
+.tt{flex:1;font-weight:700;font-size:15.5px}
+.step:not(.ok):not(.now) .tt{color:#7c8b77;font-weight:600}
+.st{font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:99px;background:#e3ecdc;color:var(--mut);white-space:nowrap}
+.step.ok .st{background:#e5f3dc;color:var(--fl)}
+.step.now .st{background:#fdf3cf;color:#7a5d00}
+.chev{flex:none;width:18px;height:18px;transition:transform .25s;color:#9aa894}
+.step.open .chev{transform:rotate(180deg)}
+.det{max-height:0;transition:max-height .35s ease;overflow:hidden}
+.det div{padding:0 16px 16px 58px;color:#3d4a39;font-size:14.5px;line-height:1.55}
+.det b{color:var(--fl)}
+.foot{text-align:center;color:var(--mut);font-size:12.5px;margin-top:18px}
+.err{background:#fff;border-radius:24px;padding:30px 22px;text-align:center;color:var(--mut);box-shadow:0 14px 34px #13350f1f}
+.wa{display:block;text-align:center;margin:18px 0 0;background:var(--fl);color:#fff;text-decoration:none;padding:14px;border-radius:16px;font-weight:700}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="brand"><span class="dot"></span>Green Energy</div>
-  <div id="app"><p class="err">Carregando…</p></div>
-</div>
+<header class="hero"><div class="wrap">
+  <span class="logo"><img src="img/logo-cor.png" alt="Green Energy – Energia Solar"></span>
+  <p class="tag">Acompanhe sua obra</p>
+  <h1 id="hi">Sua usina <em>solar</em></h1>
+  <p class="lead">Veja em que etapa está a instalação do seu sistema.</p>
+</div></header>
+<main class="main" id="app"><div class="err">Carregando…</div></main>
 <script>
 const ETAPAS=[
- ["Contrato fechado","Sua documentação está sendo preparada para a Copel."],
- ["Pedido protocolado na Copel","Aguardando a Copel aprovar o parecer de acesso (média de 15 dias)."],
- ["Parecer aprovado","Compra e envio dos equipamentos (média de 20 dias)."],
- ["Equipamentos a caminho","O material está chegando! Em seguida agendamos a instalação."],
- ["Instalação","Sua usina solar está sendo instalada. Depois pedimos a vistoria da Copel."],
- ["Vistoria da Copel","Aguardando a vistoria e a liberação para gerar (média de 5 dias)."],
- ["Sistema gerando ⚡","Seu sistema está ligado e gerando energia!"],
- ["Obra concluída 🎉","Obrigado por escolher a Green Energy!"]
+ {t:"Contrato fechado",d:"Bem-vindo(a) à Green Energy! ☀️ Nossa engenharia está montando o <b>projeto elétrico</b>, a <b>ART</b> (o documento de responsabilidade técnica) e toda a papelada para pedir à Copel a ligação do seu sistema.<br><br><b>Prazo médio:</b> 2 dias para dar entrada na Copel. Você não precisa fazer nada."},
+ {t:"Pedido protocolado na Copel",d:"Já demos entrada no seu <b>pedido de acesso</b> na Copel. Agora a Copel analisa o projeto e emite o <b>parecer de acesso</b>, que é a autorização para ligar o sistema na rede.<br><br><b>Prazo médio da Copel:</b> 15 dias. A gente acompanha tudo e te avisa assim que sair."},
+ {t:"Parecer aprovado",d:"A Copel <b>aprovou</b> o seu projeto! 🎉 Agora começa a parte prática: separamos e enviamos os <b>equipamentos</b> do seu sistema (placas, inversor e estrutura).<br><br><b>Prazo médio:</b> 20 dias até a entrega do material."},
+ {t:"Equipamentos a caminho",d:"Seus equipamentos estão <b>a caminho</b> e logo chegam. 🚚<br><br>Assim que o material for entregue, nossa equipe entra em contato para <b>agendar a instalação</b> (em média 2 dias depois da entrega)."},
+ {t:"Instalação",d:"É o grande dia! 🔧 Nossa equipe instala a <b>estrutura</b>, as <b>placas</b> e o <b>inversor</b>, e deixa tudo conferido e organizado.<br><br>Depois da instalação, pedimos a <b>vistoria da Copel</b> (em média 3 dias)."},
+ {t:"Vistoria da Copel",d:"A instalação está pronta. Agora a <b>Copel</b> vem conferir o sistema e trocar o seu medidor por um que registra a energia que você envia para a rede.<br><br><b>Prazo médio:</b> 5 dias para liberar o sistema."},
+ {t:"Sistema gerando ⚡",d:"Seu sistema foi <b>liberado e está gerando energia</b>! ☀️ A economia começa a aparecer nas próximas contas da Copel.<br><br>Lembrete: a conta cai para o <b>valor mínimo</b> (taxa da Copel e iluminação pública), ela não zera."},
+ {t:"Obra concluída 🎉",d:"Está tudo pronto! Obrigado por escolher a <b>Green Energy</b>. 💚<br><br>Você pode acompanhar a geração pelo <b>aplicativo de monitoramento</b> e, se precisar de qualquer coisa, é só chamar a gente."}
 ];
 const PCT=[8,22,38,55,72,86,96,100];
-const PANEL='<svg class="panel" id="pn" viewBox="0 0 64 64"><circle cx="50" cy="12" r="9" fill="#facc15"/><g transform="rotate(-8 32 36)"><rect x="6" y="22" width="44" height="30" rx="4" fill="#1e3a8a"/><g stroke="#93c5fd" stroke-width="1.4"><line x1="20.6" y1="22" x2="20.6" y2="52"/><line x1="35.3" y1="22" x2="35.3" y2="52"/><line x1="6" y1="32" x2="50" y2="32"/><line x1="6" y1="42" x2="50" y2="42"/></g></g><rect x="25" y="52" width="6" height="8" fill="#475569"/></svg>';
+const PANEL='<svg class="panel" id="pn" viewBox="0 0 64 64"><g class="sun"><circle cx="50" cy="12" r="7" fill="#F3C20E"/><g stroke="#F3C20E" stroke-width="2.4" stroke-linecap="round"><line x1="50" y1="0.5" x2="50" y2="2.5"/><line x1="50" y1="21.5" x2="50" y2="23.5"/><line x1="38.5" y1="12" x2="40.5" y2="12"/><line x1="59.5" y1="12" x2="61.5" y2="12"/></g></g><g transform="rotate(-10 30 38)"><rect x="5" y="24" width="44" height="28" rx="4" fill="#13350F"/><rect x="7" y="26" width="40" height="24" rx="2.5" fill="#1d4ed8"/><g stroke="#bfdbfe" stroke-width="1.3" opacity=".85"><line x1="20.3" y1="26" x2="20.3" y2="50"/><line x1="33.6" y1="26" x2="33.6" y2="50"/><line x1="7" y1="34" x2="47" y2="34"/><line x1="7" y1="42" x2="47" y2="42"/></g></g><rect x="24" y="52" width="6" height="9" rx="1" fill="#245C1E"/></svg>';
+const CHEV='<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>';
+function esc(s){return String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
 async function go(){
-  const c=new URLSearchParams(location.search).get('c')||(location.protocol==='file:'||!location.hostname.endsWith('github.io')?'demo':'');
   const app=document.getElementById('app');
-  if(c==='demo'){return show(app,{n:'Sara',e:3,u:'07/12/2026'})}
-  if(!/^[A-Za-z0-9]{6,40}$/.test(c)){app.innerHTML='<p class="err">Link inválido. Peça o seu link para a equipe da Green Energy.</p>';return}
-  let d;try{const r=await fetch('s/'+c+'.json?t='+Date.now());if(!r.ok)throw 0;d=await r.json()}catch(e){app.innerHTML='<p class="err">Não encontramos essa obra. Confira o link com a equipe da Green Energy.</p>';return}
+  let c=new URLSearchParams(location.search).get('c')||'';
+  if(!c&&!location.hostname.endsWith('github.io'))c='demo';
+  if(c==='demo')return show(app,{n:'Cliente',e:3,u:'hoje'});
+  if(!/^[A-Za-z0-9]{6,40}$/.test(c)){app.innerHTML='<div class="err">Link inválido. Peça o seu link para a equipe da Green Energy.</div>';return}
+  let d;try{const r=await fetch('s/'+c+'.json?t='+Date.now());if(!r.ok)throw 0;d=await r.json()}catch(e){app.innerHTML='<div class="err">Não encontramos essa obra. Confira o link com a equipe da Green Energy.</div>';return}
   show(app,d);
 }
 function show(app,d){
-  const i=Math.max(0,Math.min(ETAPAS.length-1,d.e|0));
-  app.innerHTML='<h1>Olá, '+esc(d.n||'cliente')+'! ☀️</h1><p class="sub">Acompanhe o andamento da sua usina solar.</p>'+
-   '<div class="card"><div class="track"><div class="fill" id="fl"></div>'+PANEL+'</div>'+
-   '<p class="pct" id="pc">0%</p><p class="stage">'+ETAPAS[i][0]+'</p><p class="msg">'+ETAPAS[i][1]+'</p>'+
-   '<ul class="steps">'+ETAPAS.map((s,k)=>'<li class="'+(k<i?'ok':k===i?'now':'')+'"><b>'+(k<i?'✓':k+1)+'</b>'+s[0]+'</li>').join('')+'</ul>'+
-   (d.u?'<p class="upd">Atualizado em '+esc(d.u)+'</p>':'')+'</div>'+
-   (window.WA?'<a class="wa" href="https://wa.me/'+window.WA+'">Falar com a Green Energy</a>':'');
-  const p=PCT[i];requestAnimationFrame(()=>setTimeout(()=>{document.getElementById('fl').style.width=p+'%';document.getElementById('pn').style.left=p+'%';let n=0;const t=setInterval(()=>{n++;document.getElementById('pc').textContent=Math.min(n,p)+'%';if(n>=p)clearInterval(t)},2200/p)},150));
+  const i=Math.max(0,Math.min(ETAPAS.length-1,d.e|0)),p=PCT[i];
+  document.getElementById('hi').innerHTML='Olá, <em>'+esc(d.n||'cliente')+'</em>! ☀️';
+  app.innerHTML='<section class="card"><div class="prog-top"><div class="pct" id="pc">0%</div><div><div class="now-lbl">Etapa atual</div><div class="now-st">'+ETAPAS[i].t+'</div></div></div>'+
+    '<div class="track"><div class="fill" id="fl"></div>'+PANEL+'</div>'+
+    '<p class="hint">Toque em cada etapa abaixo para ver os detalhes.</p></section>'+
+    '<p class="sec">Etapas da sua obra</p><ul class="steps">'+
+    ETAPAS.map((s,k)=>{const cls=k<i?'ok':k===i?'now':'';const st=k<i?'Concluída':k===i?'Agora':'Próxima';
+      return '<li class="step '+cls+(k===i?' open':'')+'"><button aria-expanded="'+(k===i)+'"><span class="num">'+(k<i?'✓':k+1)+'</span><span class="tt">'+s.t+'</span><span class="st">'+st+'</span>'+CHEV+'</button><div class="det"><div>'+s.d+'</div></div></li>'}).join('')+
+    '</ul>'+(d.u?'<p class="foot">Atualizado em '+esc(d.u)+'</p>':'')+
+    (window.WA?'<a class="wa" href="https://wa.me/'+window.WA+'">Falar com a Green Energy</a>':'')+
+    '<p class="foot">Green Energy · Energia Solar · Londrina-PR</p>';
+  document.querySelectorAll('.step').forEach(li=>{const b=li.querySelector('button'),det=li.querySelector('.det');
+    if(li.classList.contains('open'))det.style.maxHeight=det.scrollHeight+'px';
+    b.addEventListener('click',()=>{const o=li.classList.toggle('open');b.setAttribute('aria-expanded',o);det.style.maxHeight=o?det.scrollHeight+'px':0;});});
+  requestAnimationFrame(()=>setTimeout(()=>{document.getElementById('fl').style.width=p+'%';document.getElementById('pn').style.left=p+'%';
+    let n=0;const t=setInterval(()=>{n++;document.getElementById('pc').textContent=Math.min(n,p)+'%';if(n>=p)clearInterval(t)},2400/p)},200));
 }
-function esc(s){return String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
 go();
 </script>
 </body>
