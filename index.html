@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Green Energy · Acompanhe sua obra</title>
+<style>
+:root{--g:#16a34a;--g2:#22c55e;--sun:#facc15;--ink:#0f172a;--mut:#64748b;--bg:#f0fdf4}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,#ecfdf5,#fff 60%);color:var(--ink);min-height:100vh;display:flex;justify-content:center}
+.wrap{width:100%;max-width:480px;padding:28px 20px 40px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--g);letter-spacing:.3px;font-size:18px}
+.brand .dot{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fde047,#f59e0b);box-shadow:0 0 18px #fde04799}
+h1{font-size:24px;margin:26px 0 4px}
+.sub{color:var(--mut);margin:0 0 22px;font-size:15px}
+.card{background:#fff;border-radius:20px;padding:22px;box-shadow:0 10px 30px #16a34a1a}
+.track{position:relative;height:26px;border-radius:99px;background:#e2e8f0;overflow:visible;margin:34px 0 12px}
+.fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--g),var(--g2));transition:width 2.2s cubic-bezier(.2,.8,.2,1)}
+.panel{position:absolute;top:50%;left:0;width:46px;height:46px;transform:translate(-50%,-50%);transition:left 2.2s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 4px 6px #0003)}
+.pct{font-size:44px;font-weight:800;color:var(--g);margin:6px 0 0}
+.stage{font-size:18px;font-weight:700;margin:4px 0}
+.msg{color:#334155;line-height:1.5;margin:10px 0 0}
+.steps{list-style:none;padding:0;margin:22px 0 0}
+.steps li{display:flex;align-items:center;gap:10px;padding:7px 0;color:var(--mut);font-size:14.5px}
+.steps li b{width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;background:#e2e8f0;color:#64748b;flex:none}
+.steps li.ok{color:var(--ink)} .steps li.ok b{background:var(--g);color:#fff}
+.steps li.now{color:var(--ink);font-weight:700} .steps li.now b{background:var(--sun);color:#713f12;animation:p 1.4s infinite}
+@keyframes p{50%{box-shadow:0 0 0 6px #facc1544}}
+.upd{color:var(--mut);font-size:12.5px;margin-top:16px;text-align:center}
+.err{text-align:center;color:var(--mut);padding:30px 0}
+.wa{display:block;text-align:center;margin-top:18px;background:var(--g);color:#fff;text-decoration:none;padding:13px;border-radius:14px;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><span class="dot"></span>Green Energy</div>
+  <div id="app"><p class="err">Carregando…</p></div>
+</div>
+<script>
+const ETAPAS=[
+ ["Contrato fechado","Sua documentação está sendo preparada para a Copel."],
+ ["Pedido protocolado na Copel","Aguardando a Copel aprovar o parecer de acesso (média de 15 dias)."],
+ ["Parecer aprovado","Compra e envio dos equipamentos (média de 20 dias)."],
+ ["Equipamentos a caminho","O material está chegando! Em seguida agendamos a instalação."],
+ ["Instalação","Sua usina solar está sendo instalada. Depois pedimos a vistoria da Copel."],
+ ["Vistoria da Copel","Aguardando a vistoria e a liberação para gerar (média de 5 dias)."],
+ ["Sistema gerando ⚡","Seu sistema está ligado e gerando energia!"],
+ ["Obra concluída 🎉","Obrigado por escolher a Green Energy!"]
+];
+const PCT=[8,22,38,55,72,86,96,100];
+const PANEL='<svg class="panel" id="pn" viewBox="0 0 64 64"><circle cx="50" cy="12" r="9" fill="#facc15"/><g transform="rotate(-8 32 36)"><rect x="6" y="22" width="44" height="30" rx="4" fill="#1e3a8a"/><g stroke="#93c5fd" stroke-width="1.4"><line x1="20.6" y1="22" x2="20.6" y2="52"/><line x1="35.3" y1="22" x2="35.3" y2="52"/><line x1="6" y1="32" x2="50" y2="32"/><line x1="6" y1="42" x2="50" y2="42"/></g></g><rect x="25" y="52" width="6" height="8" fill="#475569"/></svg>';
+async function go(){
+  const c=new URLSearchParams(location.search).get('c')||(location.protocol==='file:'||!location.hostname.endsWith('github.io')?'demo':'');
+  const app=document.getElementById('app');
+  if(c==='demo'){return show(app,{n:'Sara',e:3,u:'07/12/2026'})}
+  if(!/^[A-Za-z0-9]{6,40}$/.test(c)){app.innerHTML='<p class="err">Link inválido. Peça o seu link para a equipe da Green Energy.</p>';return}
+  let d;try{const r=await fetch('s/'+c+'.json?t='+Date.now());if(!r.ok)throw 0;d=await r.json()}catch(e){app.innerHTML='<p class="err">Não encontramos essa obra. Confira o link com a equipe da Green Energy.</p>';return}
+  show(app,d);
+}
+function show(app,d){
+  const i=Math.max(0,Math.min(ETAPAS.length-1,d.e|0));
+  app.innerHTML='<h1>Olá, '+esc(d.n||'cliente')+'! ☀️</h1><p class="sub">Acompanhe o andamento da sua usina solar.</p>'+
+   '<div class="card"><div class="track"><div class="fill" id="fl"></div>'+PANEL+'</div>'+
+   '<p class="pct" id="pc">0%</p><p class="stage">'+ETAPAS[i][0]+'</p><p class="msg">'+ETAPAS[i][1]+'</p>'+
+   '<ul class="steps">'+ETAPAS.map((s,k)=>'<li class="'+(k<i?'ok':k===i?'now':'')+'"><b>'+(k<i?'✓':k+1)+'</b>'+s[0]+'</li>').join('')+'</ul>'+
+   (d.u?'<p class="upd">Atualizado em '+esc(d.u)+'</p>':'')+'</div>'+
+   (window.WA?'<a class="wa" href="https://wa.me/'+window.WA+'">Falar com a Green Energy</a>':'');
+  const p=PCT[i];requestAnimationFrame(()=>setTimeout(()=>{document.getElementById('fl').style.width=p+'%';document.getElementById('pn').style.left=p+'%';let n=0;const t=setInterval(()=>{n++;document.getElementById('pc').textContent=Math.min(n,p)+'%';if(n>=p)clearInterval(t)},2200/p)},150));
+}
+function esc(s){return String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
+go();
+</script>
+</body>
+</html>
