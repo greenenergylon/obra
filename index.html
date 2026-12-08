@@ -35,6 +35,7 @@ h1 em{font-style:normal;color:var(--sol)}
 .panel{position:absolute;top:50%;left:0;width:52px;height:52px;transform:translate(-50%,-62%);transition:left 2.4s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 5px 6px #0003)}
 .panel .sun{transform-origin:50px 12px;animation:spin 8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
+.prev{margin:18px 0 0;padding:12px 14px;border-radius:12px;background:#EEF4E6;color:#13350F;font-weight:700;font-size:15px;line-height:1.45}
 .hint{margin:16px 0 0;color:var(--mut);font-size:14.5px;line-height:1.5}
 .sec{margin:24px 4px 10px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
 .steps{list-style:none;margin:0;padding:0}
@@ -97,6 +98,7 @@ function show(app,d){
   document.getElementById('hi').innerHTML='Olá, <em>'+esc(d.n||'cliente')+'</em>! ☀️';
   app.innerHTML='<section class="card"><div class="prog-top"><div class="pct" id="pc">0%</div><div><div class="now-lbl">Etapa atual</div><div class="now-st">'+ETAPAS[i].t+'</div></div></div>'+
     '<div class="track"><div class="fill" id="fl"></div>'+PANEL+'</div>'+
+    (d.p?'<p class="prev">📅 '+esc(d.p)+'</p>':'')+
     '<p class="hint">Toque em cada etapa abaixo para ver os detalhes.</p></section>'+
     '<p class="sec">Etapas da sua obra</p><ul class="steps">'+
     ETAPAS.map((s,k)=>{const cls=k<i?'ok':k===i?'now':'';const st=k<i?'Concluída':k===i?'Agora':'Próxima';
